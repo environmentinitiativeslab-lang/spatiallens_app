@@ -1,0 +1,24 @@
+{
+  "rewrites": [
+    {
+      "source": "/map",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin/auth",
+      "destination": "/index.html"
+    }
+  ]
+}
