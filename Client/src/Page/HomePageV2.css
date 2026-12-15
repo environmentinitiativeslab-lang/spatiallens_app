@@ -38,3 +38,31 @@
 .slv2 a:focus-visible,.slv2 button:focus-visible { outline:3px solid #75b696; outline-offset:4px; }
 @media(max-width:850px) { .slv2-partner-grid { grid-template-columns:repeat(4,minmax(0,1fr)); } .slv2-links { gap:15px; } }
 @media(max-width:600px) { .slv2-wrap { padding-inline:20px; } .slv2-nav { padding-block:12px; align-items:flex-start; flex-direction:column; gap:10px; } .slv2-links { gap:8px 16px; font-size:13px; } .slv2-links .slv2-admin { padding:3px 8px; } .slv2-hero { min-height:400px; } .slv2-hero-copy { padding-block:48px 70px; } .slv2-about { align-items:flex-start; flex-direction:column; gap:12px; } .slv2-partner-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .slv2-partner img { height:58px; } }
+
+/* Coframe-inspired compact, video-led homepage */
+.slv2-header { background:#fff; }
+.slv2-hero { flex-direction:column; justify-content:space-between; min-height: min(720px, 82vh); }
+.slv2-shade { background:rgba(9,22,18,.52); }
+.slv2-hero-copy { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding-block:90px 52px; }
+.slv2-hero h1 { font-size:clamp(48px,7vw,80px); font-weight:550; }
+.slv2-eyebrow { font-size:11px; letter-spacing:.10em; }
+.slv2-intro { font-size:clamp(19px,2.5vw,26px); }
+.slv2-detail { max-width:460px; font-size:14px; }
+.slv2-cta { padding:11px 17px; gap:12px; }
+.slv2-partners { padding-block:18px 30px; border:0; max-width:1000px; text-align:center; }
+.slv2-partners h2 { font-size:11px; font-weight:500; color:#e3e9e5; letter-spacing:.04em; margin:0; }
+.slv2-partner-grid { grid-template-columns:repeat(7,minmax(0,1fr)); gap:18px; margin-top:12px; align-items:center; }
+.slv2-partner { display:flex; justify-content:center; align-items:center; padding:5px; min-height:44px; background:transparent; }
+.slv2-partner:hover { background:#ffffff18; }
+.slv2-partner img { width:100%; max-width:86px; height:32px; object-fit:contain; filter:drop-shadow(0 0 3px #ffffff75); }
+.slv2-about { flex-direction:column; text-align:center; justify-content:center; padding-block:54px; gap:18px; }
+.slv2-about h2 { font-size:clamp(23px,3vw,34px); font-weight:550; }
+.slv2-about p { max-width:570px; margin-inline:auto; }
+@media(max-width:600px) {
+ .slv2-hero { min-height:540px; }
+ .slv2-hero-copy { padding-block:58px 34px; }
+ .slv2-partner-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px 10px; }
+ .slv2-partner img { height:26px; max-width:64px; }
+ .slv2-partners { padding-block:12px 20px; }
+ .slv2-about { align-items:center; padding-block:38px; }
+}
