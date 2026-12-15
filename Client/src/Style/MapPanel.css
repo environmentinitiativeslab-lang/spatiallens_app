@@ -117,3 +117,19 @@
   }
 }
 
+
+/* Keep existing map controls within the visible mobile browser viewport. */
+.slmp-panel {
+  height:100vh;
+  min-height:0;
+  height:100dvh;
+  box-sizing:border-box;
+}
+@media (max-width:768px) {
+  .slmp-nav { top:calc(14px + env(safe-area-inset-top, 0px)); }
+  .slmp-controls { bottom:calc(16px + env(safe-area-inset-bottom, 0px)); }
+  .slmp-coords { bottom:calc(14px + env(safe-area-inset-bottom, 0px)); max-width:calc(100% - 120px); white-space:nowrap; font-size:clamp(9px,2.7vw,12px); }
+}
+@media (max-width:640px) {
+  .slmp-nav { right:64px; }
+}
