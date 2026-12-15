@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from "react";
-import { ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
+import React, { useEffect, useRef } from "react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import "../Style/HomePage.css";
 import "./HomePageV2.css";
@@ -25,7 +25,6 @@ const partners = [
 
 export default function HomePage() {
   const video = useRef(null);
-  const [playing, setPlaying] = useState(false);
   useEffect(() => {
     const el = video.current;
     if (!el) return;
@@ -33,12 +32,6 @@ export default function HomePage() {
       el.play().catch(() => {});
     }
   }, []);
-  const toggleVideo = () => {
-    const el = video.current;
-    if (!el) return;
-    if (el.paused) el.play().catch(() => {});
-    else el.pause();
-  };
   return (
     <div className="slv2">
       <header className="slv2-header">
@@ -55,8 +48,7 @@ export default function HomePage() {
       </header>
       <main>
         <section className="slv2-hero" aria-labelledby="slv2-title">
-          <video ref={video} src={heroVideo} muted loop playsInline preload="metadata" aria-hidden="true"
-            onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
+          <video ref={video} src={heroVideo} autoPlay muted loop playsInline preload="auto" aria-hidden="true" />
           <div className="slv2-shade" />
           <div className="slv2-wrap slv2-hero-copy">
             <p className="slv2-eyebrow">Environment Initiatives Lab</p>
@@ -65,9 +57,6 @@ export default function HomePage() {
             <p className="slv2-detail">Access interactive maps, data layers, attributes and metadata in one place.</p>
             <Link to="/map" className="slv2-cta">Explore Map <ArrowRight size={19} /></Link>
           </div>
-          <button className="slv2-video-control" onClick={toggleVideo} aria-label={playing ? "Pause background video" : "Play background video"}>
-            {playing ? <Pause size={18} /> : <Play size={18} />}
-          </button>
         </section>
         <section className="slv2-wrap slv2-about" id="about">
           <div><h2>Environment Initiatives Lab</h2><p>Geospatial consulting, research and training for informed decisions.</p></div>
