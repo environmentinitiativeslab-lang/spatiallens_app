@@ -1,0 +1,40 @@
+/* Homepage-only styles: no global selectors. */
+.slv2 { color:#202522; background:#fff; font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; min-height:100vh; }
+.slv2 * { box-sizing:border-box; }
+.slv2-wrap { width:min(1200px,100%); margin:0 auto; padding-inline:32px; }
+.slv2-header { border-bottom:1px solid #e2e5e3; background:#fff; }
+.slv2-nav { min-height:72px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+.slv2-brand { display:inline-flex; align-items:center; gap:10px; font-weight:700; font-size:20px; letter-spacing:-.04em; color:#154734; text-decoration:none; }
+.slv2-brand img { width:40px; height:40px; object-fit:contain; }
+.slv2-links { display:flex; align-items:center; flex-wrap:wrap; gap:24px; font-size:14px; }
+.slv2 a { text-decoration:none; }
+.slv2-links a,.slv2-footer a { color:#37443c; }
+.slv2-links a:hover,.slv2-footer a:hover { text-decoration:underline; }
+.slv2-links .slv2-admin { border:1px solid #c8d3ca; border-radius:5px; padding:8px 14px; color:#154734; }
+.slv2-hero { position:relative; isolation:isolate; overflow:hidden; background:#193c30; color:#fff; min-height:460px; display:flex; align-items:center; }
+.slv2-hero video,.slv2-shade { position:absolute; inset:0; width:100%; height:100%; z-index:-1; }
+.slv2-hero video { object-fit:cover; }
+.slv2-shade { background:rgba(10,27,21,.68); }
+.slv2-hero-copy { padding-block:76px; }
+.slv2-eyebrow { font-size:13px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; margin:0 0 18px; color:#e1ebe4; }
+.slv2-hero h1 { font-size:clamp(52px,8vw,92px); line-height:1.04; letter-spacing:-.055em; font-weight:650; margin:0 0 16px; color:#fff; }
+.slv2-intro { font-size:clamp(20px,3vw,30px); line-height:1.3; font-weight:500; margin:0 0 12px; }
+.slv2-detail { max-width:540px; font-size:16px; line-height:1.65; color:#edf3ee; margin:0 0 28px; }
+.slv2-cta { display:inline-flex; align-items:center; gap:20px; background:#fff; color:#154734; font-size:15px; font-weight:650; border-radius:5px; padding:14px 20px; }
+.slv2-cta:hover { background:#e7f0e9; }
+.slv2-video-control { position:absolute; bottom:20px; right:24px; display:grid; place-items:center; width:44px; height:44px; color:#fff; border:1px solid #fff9; background:#142c24b3; border-radius:5px; cursor:pointer; }
+.slv2-about { display:flex; align-items:center; justify-content:space-between; gap:24px; padding-block:34px; }
+.slv2 h2 { font-size:21px; line-height:1.3; font-weight:650; letter-spacing:-.025em; margin:0 0 10px; }
+.slv2-about p { margin:0; font-size:15px; color:#58635c; line-height:1.6; }
+.slv2-text-link { display:inline-flex; align-items:center; gap:8px; color:#154734; font-size:14px; font-weight:600; white-space:nowrap; }
+.slv2-partners { padding-block:32px 44px; border-top:1px solid #e2e5e3; scroll-margin-top:16px; }
+.slv2-partner-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:12px; margin-top:24px; }
+.slv2-partner { display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:14px; text-align:center; color:#39433d; padding:12px 6px; border-radius:5px; font-size:12px; line-height:1.45; }
+.slv2-partner:hover { background:#f2f5f2; color:#154734; }
+.slv2-partner img { width:100%; height:64px; object-fit:contain; }
+.slv2-partner span svg { display:inline; vertical-align:middle; }
+.slv2-footer { display:flex; flex-wrap:wrap; gap:20px; align-items:center; border-top:1px solid #e2e5e3; padding-block:23px; color:#58635c; font-size:13px; }
+.slv2-footer span { margin-right:auto; }
+.slv2 a:focus-visible,.slv2 button:focus-visible { outline:3px solid #75b696; outline-offset:4px; }
+@media(max-width:850px) { .slv2-partner-grid { grid-template-columns:repeat(4,minmax(0,1fr)); } .slv2-links { gap:15px; } }
+@media(max-width:600px) { .slv2-wrap { padding-inline:20px; } .slv2-nav { padding-block:12px; align-items:flex-start; flex-direction:column; gap:10px; } .slv2-links { gap:8px 16px; font-size:13px; } .slv2-links .slv2-admin { padding:3px 8px; } .slv2-hero { min-height:400px; } .slv2-hero-copy { padding-block:48px 70px; } .slv2-about { align-items:flex-start; flex-direction:column; gap:12px; } .slv2-partner-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .slv2-partner img { height:58px; } }
