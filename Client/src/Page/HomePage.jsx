@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from "react";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import "../Style/HomePage.css";
 import "./HomePageV2.css";
@@ -57,22 +57,22 @@ export default function HomePage() {
             <p className="slv2-detail">Access interactive maps, data layers, attributes and metadata in one place.</p>
             <Link to="/map" className="slv2-cta">Explore Map <ArrowRight size={19} /></Link>
           </div>
-        </section>
-        <section className="slv2-wrap slv2-about" id="about">
-          <div><h2>Environment Initiatives Lab</h2><p>Geospatial consulting, research and training for informed decisions.</p></div>
-          <Link className="slv2-text-link" to="/about">About EIL <ArrowRight size={16} /></Link>
-        </section>
         <section className="slv2-wrap slv2-partners" id="partners" aria-labelledby="slv2-partners-title">
           <h2 id="slv2-partners-title">Our partners</h2>
           <div className="slv2-partner-grid">
             {partners.map(([name, image, url]) => (
-              <a key={name} href={url} target="_blank" rel="noopener noreferrer" className="slv2-partner" aria-label={name + " — official website (opens in a new tab)"}>
-                <img src={image} alt="" loading="lazy" />
-                <span>{name} <ArrowUpRight size={12} aria-hidden="true" /></span>
+              <a key={name} href={url} target="_blank" rel="noopener noreferrer" className="slv2-partner" title={name} aria-label={name + " — official website (opens in a new tab)"}>
+                <img src={image} alt={name} />
               </a>
             ))}
           </div>
         </section>
+        </section>
+        <section className="slv2-wrap slv2-about" id="about">
+          <div><h2>Geospatial data for informed decisions.</h2><p>Environment Initiatives Lab connects research, consulting and training with accessible spatial information.</p></div>
+          <Link className="slv2-text-link" to="/about">About EIL <ArrowRight size={16} /></Link>
+        </section>
+
       </main>
       <footer className="slv2-wrap slv2-footer">
         <span>© {new Date().getFullYear()} Environment Initiatives Lab</span>
