@@ -1,230 +1,87 @@
-﻿import React from "react";
-import { Layers, Radio, Compass } from "lucide-react";
+import React, { useEffect, useRef } from "react";
+import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import "../Style/HomePage.css";
+import "./HomePageV2.css";
+import { LatestUpdates } from "./Updates";
 import heroVideo from "../assets/video/Video_Highlight.mp4";
-import HomeNavbar from "../Components/HomeNavbar";
-import HomeFooter from "../Components/HomeFooter";
-import collabImg14 from "../assets/img/14.jpg";
-import collabImg15 from "../assets/img/15.png";
-import collabImg16 from "../assets/img/16.png";
-import collabImg1 from "../assets/img/1.png";
-import collabImg2 from "../assets/img/2.png";
-import collabImg3 from "../assets/img/3.png";
-import collabImg4 from "../assets/img/4.png";
-import collabImg5 from "../assets/img/5.png";
-import collabImg6 from "../assets/img/6.png";
-import collabImg7 from "../assets/img/7.png";
-import heroImg from "../assets/img/hero.png";
+import logo from "../assets/img/LogoEILTP.png";
+import p1 from "../assets/img/1.png";
+import p2 from "../assets/img/2.png";
+import p3 from "../assets/img/3.png";
+import p4 from "../assets/img/4.png";
+import p5 from "../assets/img/5.png";
+import p6 from "../assets/img/6.png";
+import p7 from "../assets/img/7.png";
 
-function HomePage() {
+const partners = [
+  ["Kementerian Lingkungan Hidup", p6, "https://www.kemenlh.go.id/"],
+  ["Kementerian PPN/Bappenas", p2, "https://www.bappenas.go.id/"],
+  ["Kementerian Perindustrian", p3, "https://kemenperin.go.id/"],
+  ["Kementerian Agraria dan Tata Ruang/BPN", p4, "https://www.atrbpn.go.id/"],
+  ["National Taipei University", p5, "https://www.ntpu.edu.tw/"],
+  ["National Taiwan Normal University", p1, "https://en.ntnu.edu.tw/"],
+  ["Young Urbanists of Southeast Asia", p7, "https://yusea.org/"],
+];
+
+export default function HomePage() {
+  const video = useRef(null);
+  useEffect(() => {
+    const el = video.current;
+    if (!el) return;
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      el.play().catch(() => {});
+    }
+  }, []);
   return (
-    <div className="slhp-root font-sans text-[#2D2D2D] bg-[#F4F6F5] overflow-x-hidden">
-      <HomeNavbar />
-
-      <section id="home" className="relative w-full overflow-hidden">
-        <div className="slhp-heroMask" />
-        <div className="slhp-heroVideo">
-          <video
-            src={heroVideo}
-            autoPlay
-            muted
-            loop
-            playsInline
-            className="slhp-heroVideo__media"
-          />
-          <div className="slhp-heroVideo__overlay" />
-        </div>
-
-        <div className="container mx-auto px-6 md:px-10 lg:px-20 pt-24 md:pt-28 pb-16 md:pb-20 grid md:grid-cols-2 gap-10 md:gap-16 items-center relative z-10">
-          <div className="slhp-heroPanel space-y-6 slhp-animSlideUp text-center md:text-left">
-            <h1 className="slhp-heroTitle">
-              Mapping Connections
-              <br />
-              Across the Living World
-            </h1>
-            <p className="text-white/80 text-lg max-w-2xl md:max-w-md drop-shadow mx-auto md:mx-0">
-              Experience spatial harmony with global clarity - Spatial Lens
-              helps you see data as flowing stories across continents.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-4 justify-center md:justify-start">
-              <a href="/map" className="slhp-btnPrimary w-full sm:w-auto text-center">
-                Map Panel
-              </a>
-              <a href="#docs" className="slhp-btnOutline w-full sm:w-auto text-center">
-                Learn More
-              </a>
-            </div>
+    <div className="slv2">
+      <header className="slv2-header">
+        <nav className="slv2-wrap slv2-nav" aria-label="Main navigation">
+          <Link to="/" className="slv2-brand"><img src={logo} alt="" />SpatialLens</Link>
+          <div className="slv2-links">
+            <Link to="/map">Map Panel</Link>
+            <Link to="/about">About</Link>
+            <a href="#partners">Partners</a>
+            <Link to="/updates">Updates</Link>
+            <Link to="/contact">Contact</Link>
+            <Link to="/admin" className="slv2-admin">Admin</Link>
           </div>
-
-          <Link
-            to="/map"
-            className="slhp-heroMapPreview slhp-animScaleIn"
-            aria-label="Open the Map Panel"
-          >
-            <img
-              src={heroImg}
-              alt="Spatial Lens map panel showing Jakarta and surrounding data layers"
-            />
-          </Link>
-        </div>
-      </section>
-
-      <section id="collab" className="slhp-collab slhp-animFadeIn">
-        <div className="container mx-auto px-6 md:px-10 lg:px-20 py-12 md:py-16">
-          <div className="text-center mb-10 space-y-2">
-            <h2 className="slhp-collabTitle">Environment Initiatives Lab</h2>
-            <p className="slhp-collabLead">
-              We focus on geospatial work: consulting, research, and training —
-              all aimed at making spatial data clear and actionable.
-            </p>
+        </nav>
+      </header>
+      <main>
+        <section className="slv2-hero" aria-labelledby="slv2-title">
+          <video ref={video} src={heroVideo} autoPlay muted loop playsInline preload="auto" aria-hidden="true" />
+          <div className="slv2-shade" />
+          <div className="slv2-wrap slv2-hero-copy">
+            <p className="slv2-eyebrow">Environment Initiatives Lab</p>
+            <h1 id="slv2-title">SpatialLens</h1>
+            <p className="slv2-intro">Explore and understand spatial data.</p>
+            <p className="slv2-detail">Access interactive maps, data layers, attributes and metadata in one place.</p>
+            <Link to="/map" className="slv2-cta">Explore Map <ArrowRight size={19} /></Link>
           </div>
-
-          <div className="slhp-collabGrid">
-            {[
-              {
-                title: "Consulting",
-                desc: "Spatial data procurement for zoning, industry, and infrastructure decisions.",
-                img: collabImg14,
-              },
-              {
-                title: "Research",
-                desc: "Analytical studies and conference-grade insights to support policy and planning.",
-                img: collabImg16,
-              },
-              {
-                title: "Training",
-                desc: "Hands-on mapping training for technical teams and government partners.",
-                img: collabImg15,
-              },
-            ].map((item) => (
-              <div key={item.title} className="slhp-collabCard">
-                <div
-                  className="slhp-collabThumb"
-                  aria-hidden="true"
-                  style={
-                    item.img
-                      ? {
-                          backgroundImage: `linear-gradient(135deg, rgba(255,255,255,0.15), rgba(0,0,0,0.15)), url(${item.img})`,
-                        }
-                      : undefined
-                  }
-                />
-                <h3 className="slhp-collabCardTitle">{item.title}</h3>
-                <p className="slhp-collabCardDesc">{item.desc}</p>
-              </div>
+        <section className="slv2-wrap slv2-partners" id="partners" aria-labelledby="slv2-partners-title">
+          <h2 id="slv2-partners-title">Our partners</h2>
+          <div className="slv2-partner-grid">
+            {partners.map(([name, image, url]) => (
+              <a key={name} href={url} target="_blank" rel="noopener noreferrer" className="slv2-partner" title={name} aria-label={name + " — official website (opens in a new tab)"}>
+                <img src={image} alt={name} />
+              </a>
             ))}
           </div>
-          <div className="mt-12 text-center">
-            <p className="uppercase text-sm font-semibold tracking-wide text-[#154734]/80 mb-4">
-              Partners
-            </p>
+        </section>
+        </section>
+        <section className="slv2-wrap slv2-about" id="about">
+          <div><h2>Geospatial data for informed decisions.</h2><p>Environment Initiatives Lab connects research, consulting and training with accessible spatial information.</p></div>
+          <Link className="slv2-text-link" to="/about">About EIL <ArrowRight size={16} /></Link>
+        </section>
 
-            <div className="grid md:grid-cols-3 lg:grid-cols-4 gap-6 lg:gap-8 justify-center">
-              {[
-                { name: "Kementerian Lingkungan Hidup", logo: collabImg6 },
-                { name: "Kementerian PPN/Bappenas", logo: collabImg2 },
-                { name: "Kementerian Perindustrian", logo: collabImg3 },
-                {
-                  name: "Kementerian Agraria dan Tata Ruang/BPN",
-                  logo: collabImg4,
-                },
-                { name: "National Taipei University", logo: collabImg5 },
-                {
-                  name: "National Taiwan Normal University",
-                  logo: collabImg1,
-                },
-                {
-                  name: "Young Urbanists of Southeast Asia",
-                  logo: collabImg7,
-                },
-              ].map((item) => (
-                <div
-                  key={item.name}
-                  className="slhp-partnerBadge slhp-partnerBadge--light flex flex-col items-center text-center"
-                >
-                  <img
-                    src={item.logo}
-                    alt={item.name}
-                    className="slhp-partnerLogo mb-2"
-                  />
-                  <span className="leading-tight">{item.name}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="features" className="py-20 bg-[#F4F6F5] slhp-animFadeIn">
-        <div className="container mx-auto px-6 md:px-10 lg:px-20 text-center">
-          <h2 className="text-3xl font-bold mb-3 text-[#2D2D2D]">
-            Designed for Public Map Visitors
-          </h2>
-          <p className="text-[#2D2D2D]/70 mb-12 max-w-2xl mx-auto">
-            Built so the public can easily explore layers, attributes, legends,
-            and metadata in a calm, informative interface.
-          </p>
-          <div className="grid md:grid-cols-3 gap-14">
-            <Feature
-              icon={<Layers />}
-              title="View Layers"
-              desc="Public visitors can turn layers on/off and view legends clearly."
-            />
-            <Feature
-              icon={<Radio />}
-              title="Attributes & Details"
-              desc="Click a feature to read attributes and relevant metadata."
-            />
-            <Feature
-              icon={<Compass />}
-              title="Metadata at a Glance"
-              desc="Per-layer metadata is available so context stays clear."
-            />
-          </div>
-        </div>
-      </section>
-
-      <section
-        id="about"
-        className="py-20 bg-white border-t border-[#A3D9A5]/60 slhp-animFadeIn"
-      >
-        <div className="container mx-auto px-6 md:px-10 lg:px-20 grid md:grid-cols-2 gap-12 md:gap-20 items-center">
-          <div className="slhp-geogrid slhp-animScaleIn" aria-hidden="true">
-            <div className="slhp-aboutGrid" />
-            <div className="slhp-aboutFlow" />
-            <div className="slhp-aboutDot slhp-aboutDot1" />
-            <div className="slhp-aboutDot slhp-aboutDot2" />
-          </div>
-          <div className="space-y-5 slhp-animSlideUp">
-            <h2 className="text-3xl font-bold text-[#2D2D2D]">
-              Mapping that Serves Everyone
-            </h2>
-            <p className="text-[#2D2D2D]/70 leading-relaxed">
-              Spatial Lens delivers clear maps: the public can view data,
-              attributes, legends, and metadata effortlessly, while content
-              stays well managed.
-            </p>
-            <Link to="/contact" className="slhp-btnPrimary inline-block">
-              Contact Us
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <HomeFooter />
+        <LatestUpdates />
+      </main>
+      <footer className="slv2-wrap slv2-footer">
+        <span>© {new Date().getFullYear()} Environment Initiatives Lab</span>
+        <Link to="/contact">Contact</Link>
+        <a href="mailto:environmentinitiativeslab@gmail.com">Email</a>
+      </footer>
     </div>
   );
 }
-
-function Feature({ icon, title, desc }) {
-  return (
-    <div className="slhp-featureCard slhp-animFadeIn">
-      <div className="text-[#154734] mb-3 flex justify-center">{icon}</div>
-      <h3 className="text-base font-semibold text-[#154734]">{title}</h3>
-      <p className="text-[#2D2D2D]/70 mt-2 text-sm">{desc}</p>
-    </div>
-  );
-}
-
-export default HomePage;

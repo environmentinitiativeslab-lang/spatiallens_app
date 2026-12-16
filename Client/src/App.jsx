@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import "./App.css";
 import HomePage from "./Page/HomePage.jsx";
+import Updates, { UpdateArticle } from "./Page/Updates.jsx";
 import MapPanel from "./Page/MapPanel.jsx";
 import AdminDashboard from "./Page/AdminDashboard.jsx";
 import AdminAuth from "./Page/AdminAuth.jsx";
@@ -26,6 +27,8 @@ export default function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/map" element={<MapPanel />} />
+        <Route path="/updates" element={<Updates />} />
+        <Route path="/updates/:slug" element={<UpdateArticle />} />
         <Route path="/about" element={<AboutUs />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/admin/auth" element={<AdminAuth />} />
