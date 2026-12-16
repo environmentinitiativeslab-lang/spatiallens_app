@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import "../Style/HomePage.css";
 import "./HomePageV2.css";
+import { LatestUpdates } from "./Updates";
 import heroVideo from "../assets/video/Video_Highlight.mp4";
 import logo from "../assets/img/LogoEILTP.png";
 import p1 from "../assets/img/1.png";
@@ -41,6 +42,7 @@ export default function HomePage() {
             <Link to="/map">Map Panel</Link>
             <Link to="/about">About</Link>
             <a href="#partners">Partners</a>
+            <Link to="/updates">Updates</Link>
             <Link to="/contact">Contact</Link>
             <Link to="/admin" className="slv2-admin">Admin</Link>
           </div>
@@ -73,6 +75,7 @@ export default function HomePage() {
           <Link className="slv2-text-link" to="/about">About EIL <ArrowRight size={16} /></Link>
         </section>
 
+        <LatestUpdates />
       </main>
       <footer className="slv2-wrap slv2-footer">
         <span>© {new Date().getFullYear()} Environment Initiatives Lab</span>
