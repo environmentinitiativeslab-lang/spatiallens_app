@@ -19,6 +19,14 @@
     {
       "source": "/admin/auth",
       "destination": "/index.html"
+    },
+    {
+      "source": "/updates",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/updates/:slug",
+      "destination": "/index.html"
     }
   ]
 }
